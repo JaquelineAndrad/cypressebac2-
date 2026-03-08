@@ -24,6 +24,18 @@
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
+Cypress.Commands.add('cadastro', (nome, email, telefone, senha, confirmaSenha) => {
+  cy.get('#name').type(nome)
+  cy.get('#email').type(email)
+  cy.get('#phone').type(telefone)
+  cy.get('#password').type(senha, { log: false })
+  cy.get('#confirm-password').clear().type(confirmaSenha, { log: false })
+  cy.get('#terms-agreement').check()
+ cy.get('#register-btn').click()
+})
+
+
+
 Cypress.Commands.add('login', (email, senha) => { 
     cy.get('#email').type(email, {log: false})
     cy.get('#password').type(senha, {log: false})
@@ -31,3 +43,13 @@ Cypress.Commands.add('login', (email, senha) => {
     cy.url().should('include', 'dashboard')
  })
 
+
+ Cypress.Commands.add('login', (email, senha) => {
+  cy.get('#email').type(email, { log: false })
+  cy.get('#password').type(senha, { log: false })
+  cy.get('#login-btn').click()
+})
+
+Cypress.Commands.add('validarMensagemErroLogin', (mensagem) => {
+  cy.get('#alert-container').should('be.visible').and('contain', mensagem)
+})

@@ -1,0 +1,29 @@
+{
+  "catalogo": [
+    {
+      "posicao": 1,
+      "nome": "Dom Casmurro"
+    },
+    {
+      "posicao": 2,
+      "nome": "O Cortiço"
+    },
+    {
+      "posicao": 3,
+      "nome": "Memórias Póstumas de Brás Cubas"
+    },
+    {
+      "posicao": 4,
+      "nome": "Iracema"
+    }
+  ],
+  "selecionados": [1, 4],
+  "livrosEsperados": [
+    "Dom Casmurro",
+    "O Cortiço",
+    "Memórias Póstumas de Brás Cubas",
+    "Iracema"
+  ],
+  "livrosParaAdicionar": [1, 4],
+  "indiceLivroParaRemoverNaCesta": 2
+}
